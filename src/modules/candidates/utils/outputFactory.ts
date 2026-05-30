@@ -531,7 +531,8 @@ export default class OutputFactory {
         // Output file is not an archive
         !FileFactory.isExtensionArchive(ext) &&
         !(inputFile instanceof ArchiveFile)) ||
-      options.getDirGameSubdir() === GameSubdirMode.ALWAYS ||
+      (options.getDirGameSubdir() === GameSubdirMode.ALWAYS &&
+        !(game.getDiscMerged() && dir.trim() !== '')) ||
       (rom instanceof Disk && game.getRoms().length > 1) // MAME behavior
     ) {
       output = path.join(game.getName(), output);
